@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>About Firas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #1f2933, #111827);
+    color: white;
+}
+.container { width: 92%; max-width: 1000px; margin: 60px auto; position: relative; }
+.card {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px); /* أخف */
+    border-radius: 22px;
+    padding: 40px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.45);
+    animation: fadeIn 0.6s ease;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(25px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+.center { text-align: center; }
+.hidden { display: none; }
+.avatar { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.4);}
+button {
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.primary-btn { background: white; color: black; }
+.primary-btn:hover { transform: scale(1.07); }
+.section { margin-top: 45px; }
+.section h2 { display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px;}
+
+/* Timeline */
+.timeline { border-left: 3px solid rgba(255,255,255,0.25); padding-left: 25px; margin-top: 25px; }
+.timeline-item { margin-bottom: 25px; position: relative; }
+.timeline-item::before { content: ''; position: absolute; left: -12px; top: 5px; width: 14px; height: 14px; background: white; border-radius: 50%; }
+
+/* Skills */
+.skills span { display: inline-block; background: rgba(255,255,255,0.15); padding: 8px 14px; border-radius: 20px; margin: 6px; font-size: 14px; }
+
+/* Language Progress */
+.progress { background: rgba(255,255,255,0.15); border-radius: 20px; overflow: hidden; margin: 10px 0 20px; }
+.progress-bar { height: 12px; width: 0; border-radius: 20px; transition: width 1s ease, background-color 0.6s ease; }
+
+/* CV Box */
+.cv-box { margin-top: 20px; border-radius: 15px; overflow: hidden; max-height: 0; opacity: 0; transform: translateY(-10px); transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); background: rgba(255,255,255,0.1);}
+.cv-box.open { max-height: 800px; opacity: 1; transform: translateY(0);}
+.cv-box iframe { width: 100%; height: 500px; border: none; }
+
+/* Back Button */
+.back-btn { position: fixed; top: 20px; right: 20px; width: 45px; height: 45px; border-radius: 50%; background: white; color: black; font-size: 18px; display: none; }
+
+/* Mobile */
+@media (max-width: 600px) {
+    .card { padding: 25px; }
+    .section h2 { font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<button class="back-btn" id="backBtn" onclick="backToLang()"><i class="fa-solid fa-globe"></i></button>
+
+<div class="container">
+
+<!-- Language Selection -->
+<div class="card center" id="lang">
+    <h1>Welcome</h1>
+    <p>Choose your language</p>
+    <button class="primary-btn" onclick="setLang('ar')">العربية</button>
+    <button class="primary-btn" onclick="setLang('en')">English</button>
+</div>
+
+<!-- Arabic -->
+<div class="card hidden" id="ar">
+    <div class="center">
+        <img src="myphoto.jpg" class="avatar">
+        <h1>فراس خالد المطيري</h1>
+        <p>المملكة العربية السعودية , الرياض | oldfnn@gmail.com | +966 50 948 3533</p>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-bullseye"></i> الهدف الوظيفي</h2>
+        </p>طالب في مجال تقنية شبكات الحاسب يمتلك خبرة عملية في صيانة األجهزة المحمولة وتجميع وإعداد أجهزة الشبكات. يتمتع بمهارات قوية في التشخيص وحل المشكالت وإعداد األجهزة والعمل ضمن فريق. يسعى للحصول على فرصة وظيفية في مجال الشبكات أو البنية التحتية التقنية لتطبيق مهاراته واكتساب خبرة عملية حقيقية.</p>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-briefcase"></i> الخبرات</h2>
+        <div class="timeline">
+            <div class="timeline-item"><strong>تدريب تعاوني</strong> – شركة عصر الأبتكار للصناعة<p>يناير 2026 - الى الأن</p><p>• المشاركة في تجميع و اعداد اجهزة التوجية وفق معايير الجودة والفحص الفني.<br>• اعداد وفحص 150 - 200 جهاز يوميا للتأكد من الاداء السليم قبل التسليم<br>• دعم فريق العمل في تنظيم سير المهام وحفظ الوثائق بدقة</br>• اكتساب خبرة عملية في مكونات الشبكة وطريقة عمل الاجهزة</p></div>
+            <div class="timeline-item"><strong>فني أجهزة الجوال</strong> – محل أتصالات<p>يناير 2019 - فبراير 2023</p><p>• تشخيص وصيانة أكثر من 100 جهاز جوال شهريًا، بنسبة نجاح تصل إلى .%95.<br>• إدارة تحديثات النظام واستبدال القطع وإصالح أعطال األجهزة المتنوعة.<br>• تنظيم سجالت الصيانة وتحسين سير العمل بنسبة .%15</br>• تقديم الدعم الفني واإلرشاد للعمالء، مما عزز رضاهم واستمرار تعاملهم مع الخدمة</p></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-graduation-cap"></i> التعليم</h2>
+        <div class="timeline">
+            <div class="timeline-item"><strong>دبلوم - تقنية شبكات الحاسب</strong><br>معدل: 4.82</p><p>نوفمبر 2023 - حتى الأن</p></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-chalkboard-user"></i> الدورات</h2>
+        <ul>
+            <li>CCNA: شبكات المؤسسات والأمان والأتمتة</li>
+            <li>CCNA: التبديل والتوجيه والضروريات اللاسلكية</li>
+            <li>CCNAv7: مقدمة في الشبكات</li>
+            <li>CCNA v7: أساسيات الشبكات</li>
+        </ul>    
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-lightbulb"></i> المهارات</h2>
+        <div class="skills"><span>أساسيات شبكات الحاسب (LAN وWAN)</span><span>إعداد وتكوين أجهزة التوجيه</span><span>استكشاف الأخطاء وحل مشاكل الشبكات</span><span>بروتوكولات الشبكات الأساسية (IP/TCP، DHCP، DNS)</span><span>فحص وتشغيل الأجهزة والشبكات</span><br><br><span>سرعة التعلم والتطوير المستمر</span><span>الالتزام والانضباط المهني</span><span>إدارة الوقت وتنظيم المهام</span><span>التعلم الذاتي ومتابعة التطورات التقنية</span><span>التواصل الفعال والعمل ضمن الفريق</span></div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-language"></i> اللغات</h2>
+        العربية
+        <div class="progress"><div class="progress-bar" data-level="100"></div></div>
+        الإنجليزية
+        <div class="progress"><div class="progress-bar" data-level="80"></div></div>
+    </div>
+</div>
+
+<!-- English -->
+<div class="card hidden" id="en">
+    <div class="center">
+        <img src="myphoto.jpg" class="avatar">
+        <h1>Firas Khaled Almutairi</h1>
+        <p>Riyadh, Saudi Arabia | oldfnn@gmail.com | +966 50 948 3533</p>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-bullseye"></i> Career Objective</h2>
+        <p>A student in the field of computer network technology with practical experience in mobile device maintenance and network equipment setup. Strong skills in troubleshooting, device configuration, and team collaboration. Seeking a professional opportunity in networks or IT infrastructure to apply my skills and gain hands-on experience.</p>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-briefcase"></i> Experience</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <strong>Cooperative Training</strong> – Asr Alibtikar Industrial Company
+                <p>January 2026 – Present</p>
+                <p>• Participated in assembling and configuring routers according to quality standards and technical inspection.<br>
+                • Prepared and tested 150–200 devices daily to ensure proper performance before delivery.<br>
+                • Supported the team in organizing workflows and accurately maintaining documentation.<br>
+                • Gained practical experience in network components and device operations.</p>
+            </div>
+            <div class="timeline-item">
+                <strong>Mobile Device Technician</strong> – Telecommunications Shop
+                <p>January 2019 – February 2023</p>
+                <p>• Diagnosed and repaired over 100 mobile devices monthly with a 95% success rate.<br>
+                • Managed system updates, replaced parts, and fixed various device issues.<br>
+                • Organized maintenance records and improved workflow efficiency by 15%.<br>
+                • Provided technical support and guidance to customers, enhancing satisfaction and retention.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-graduation-cap"></i> Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <strong>Diploma – Computer Network Technology</strong>
+                <p>GPA: 4.82</p>
+                <p>November 2023 – Present</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-chalkboard-user"></i> Courses</h2>
+        <ul>
+            <li>CCNA: Enterprise Networking, Security, and Automation</li>
+            <li>CCNA: Switching, Routing, and Wireless Essentials</li>
+            <li>CCNAv7: Introduction to Networking</li>
+            <li>CCNA v7: Networking Fundamentals</li>
+        </ul>    
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-lightbulb"></i> Skills</h2>
+        <div class="skills">
+            <span>Computer Networking Basics (LAN & WAN)</span>
+            <span>Router and Device Configuration</span>
+            <span>Troubleshooting Network Issues</span>
+            <span>Core Networking Protocols (IP/TCP, DHCP, DNS)</span>
+            <span>Device and Network Testing</span>
+            <br><br>
+            <span>Fast Learner & Continuous Improvement</span>
+            <span>Professional Commitment & Discipline</span>
+            <span>Time Management & Task Organization</span>
+            <span>Self-Learning & Keeping up with Tech</span>
+            <span>Effective Communication & Teamwork</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2><i class="fa-solid fa-language"></i> Languages</h2>
+        Arabic
+        <div class="progress"><div class="progress-bar" data-level="100"></div></div>
+        English
+        <div class="progress"><div class="progress-bar" data-level="80"></div></div>
+    </div>
+</div>
+
+
+</div>
+
+<script>
+function setLang(lang) {
+    localStorage.setItem("lang", lang);
+    document.getElementById("lang").classList.add("hidden");
+    document.getElementById("ar").classList.add("hidden");
+    document.getElementById("en").classList.add("hidden");
+    document.getElementById(lang).classList.remove("hidden");
+    document.body.style.direction = lang === "ar" ? "rtl" : "ltr";
+    document.getElementById("backBtn").style.display = "block";
+    animateProgress();
+}
+
+function backToLang() { localStorage.removeItem("lang"); location.reload(); }
+
+function animateProgress() {
+    document.querySelectorAll(".progress-bar").forEach(bar => {
+        const level = bar.dataset.level;
+        bar.style.width = level + "%";
+        if (level >= 80) bar.style.background = "#22c55e"; 
+        else if (level >= 50) bar.style.background = "#f59e0b"; 
+        else bar.style.background = "#ef4444"; 
+    });
+}
+
+window.onload = () => {
+    const lang = localStorage.getItem("lang");
+    if (lang) setLang(lang);
+};
+</script>
+
+</body>
+</html>
